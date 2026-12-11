@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome</title>
+</head>
+<body>
+<script>
+// The published index.html: it never changes, so a browser that keeps it (GitHub Pages allows 10 minutes) loses nothing.
+// The viewer itself, app.html, is asked for again on every visit (no-cache: the browser checks with the server).
+fetch("app.html", { cache: "no-cache" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(t => { document.open(); document.write(t); document.close(); })
+  .catch(e => { document.body.textContent = "Could not load the page (" + e.message + "). Reload to try again."; });
+</script>
+</body>
+</html>
